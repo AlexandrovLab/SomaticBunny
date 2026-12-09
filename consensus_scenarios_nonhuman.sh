@@ -28,8 +28,8 @@
 # Scenarios (callers: mt=Mutect2, st=Strelka2, ms=MuSE; MuSE is SNV-only).
 # N = minimum number of callers: 2 for SNVs (of 3), 2 for indels (of 2).
 #   S1  All raw calls from every caller, no filtering (union).
-#   S2  Only PASS calls from every caller (union of PASS calls).
-#   S3  Called by >= N callers, any FILTER status.
+#   S2  Called by >= N callers, any FILTER status.
+#   S3  Only PASS calls from every caller (union of PASS calls).
 #   S4  Called by >= N callers, at least one of which is PASS.
 #   S5  PASS in >= N callers.
 #   S6  S5, then (SNVs only) DKFZ bias filter, then TLOD / SomaticEVS thresholds with
@@ -65,7 +65,7 @@
 set -euo pipefail
 export LC_ALL=C   # byte-order string comparison and sorting, so results never depend on the locale
 
-# Consensus size: minimum number of callers (S3/S4) or PASS callers (S5/S6).
+# Consensus size: minimum number of callers (S2/S4) or PASS callers (S5/S6).
 SNV_MIN_CALLERS=2     # of 3 SNV callers: Mutect2, Strelka2, MuSE
 INDEL_MIN_CALLERS=2   # of 2 indel callers: Mutect2, Strelka2
 
@@ -326,8 +326,8 @@ select_scenario() {
             n = 0; p = 0
             for (c = 7; c <= 9; c++) { if ($c != ".") n++; if ($c == "PASS") p++ }
             d = "PASS"
-            if      (sc == 2 && p < 1)          d = "noPASScaller"
-            else if (sc == 3 && n < min)        d = "lt" min "callers"
+            if      (sc == 2 && n < min)        d = "lt" min "callers"
+            else if (sc == 3 && p < 1)          d = "noPASScaller"
             else if (sc == 4 && n < min)        d = "lt" min "callers"
             else if (sc == 4 && p < 1)          d = "noPASScaller"
             else if (sc >= 5 && p < min)        d = "lt" min "PASScallers"

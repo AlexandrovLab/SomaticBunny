@@ -57,13 +57,13 @@ process POST_SCENARIOS_NONHUMAN {
     tuple val(patient_sample), path("scenario1/${patient_sample}_final.vcf"), emit: final_vcf_s1
     tuple val(patient_sample), path(mutect2_vcf), path(muse_vcf), path(strelka_snv), path("scenario1/${patient_sample}_final.vcf"), emit: merge_input_s1
 
-    // Scenario 2: PASS calls from any caller
+    // Scenario 2: >= 2 callers (SNVs 2 of 3, indels 2 of 2), any FILTER
     path("scenario2/${patient_sample}_snv.vcf"),   emit: snv_s2
     path("scenario2/${patient_sample}_indel.vcf"), emit: indel_s2
     tuple val(patient_sample), path("scenario2/${patient_sample}_final.vcf"), emit: final_vcf_s2
     tuple val(patient_sample), path(mutect2_vcf), path(muse_vcf), path(strelka_snv), path("scenario2/${patient_sample}_final.vcf"), emit: merge_input_s2
 
-    // Scenario 3: >= 2 callers (SNVs 2 of 3, indels 2 of 2), any FILTER
+    // Scenario 3: PASS calls from any caller
     path("scenario3/${patient_sample}_snv.vcf"),   emit: snv_s3
     path("scenario3/${patient_sample}_indel.vcf"), emit: indel_s3
     tuple val(patient_sample), path("scenario3/${patient_sample}_final.vcf"), emit: final_vcf_s3

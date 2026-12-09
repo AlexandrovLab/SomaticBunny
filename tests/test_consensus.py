@@ -54,13 +54,13 @@ def test_s1_union_of_all_records_on_primary_contigs(run_default):
     assert run_default.keys(1, "indel") == {K["del_equivalent"], K["ins_2pass"]}
 
 
-def test_s2_requires_one_pass_caller(run_default):
-    assert pos_set(run_default, 2, "snv") == expect(SNV_ALL) - expect(["snv_all_filtered"])
+def test_s2_requires_two_callers_any_filter(run_default):
+    assert pos_set(run_default, 2, "snv") == expect(SNV_ALL) - expect(["snv_muse_only"])
+    assert K["multi_alt2"] not in run_default.keys(2, "snv")      # second ALT: Mutect2 only
 
 
-def test_s3_requires_two_callers_any_filter(run_default):
-    assert pos_set(run_default, 3, "snv") == expect(SNV_ALL) - expect(["snv_muse_only"])
-    assert K["multi_alt2"] not in run_default.keys(3, "snv")      # second ALT: Mutect2 only
+def test_s3_requires_one_pass_caller(run_default):
+    assert pos_set(run_default, 3, "snv") == expect(SNV_ALL) - expect(["snv_all_filtered"])
 
 
 def test_s4_requires_two_callers_and_one_pass(run_default):

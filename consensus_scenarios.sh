@@ -25,8 +25,8 @@
 # Scenarios (callers: mt=Mutect2, sa=SAGE, st=Strelka2, ms=MuSE; MuSE is SNV-only,
 # so indels have 3 callers):
 #   S1  All raw calls from every caller, no filtering (union).
-#   S2  Only PASS calls from every caller (union of PASS calls).
-#   S3  Called by >= 2 callers, any FILTER status.
+#   S2  Called by >= 2 callers, any FILTER status.
+#   S3  Only PASS calls from every caller (union of PASS calls).
 #   S4  Called by >= 2 callers, at least one of which is PASS.
 #   S5  PASS in >= 2 callers.
 #   S6  S5, then (SNVs only) DKFZ bias filter, then TLOD / SomaticEVS thresholds with
@@ -329,8 +329,8 @@ select_scenario() {
             n = 0; p = 0
             for (c = 7; c <= 10; c++) { if ($c != ".") n++; if ($c == "PASS") p++ }
             d = "PASS"
-            if      (sc == 2 && p < 1)          d = "noPASScaller"
-            else if (sc == 3 && n < 2)          d = "lt2callers"
+            if      (sc == 2 && n < 2)          d = "lt2callers"
+            else if (sc == 3 && p < 1)          d = "noPASScaller"
             else if (sc == 4 && n < 2)          d = "lt2callers"
             else if (sc == 4 && p < 1)          d = "noPASScaller"
             else if (sc >= 5 && p < 2)          d = "lt2PASScallers"
