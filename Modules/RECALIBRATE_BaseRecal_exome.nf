@@ -2,7 +2,6 @@ nextflow.enable.dsl=2
 
 process RECALIBRATE_BaseRecal_exome {
     conda "${params.gatk_env}"
-    scratch true
     label 'RECALIBRATE'
     errorStrategy = 'retry'
     maxRetries 3
