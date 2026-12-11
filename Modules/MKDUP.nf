@@ -14,7 +14,7 @@ process MKDUP {
 
     output:
     tuple val(meta.patient), val(meta), path("*bam"), path("*bai"), emit: pair_mutect
-    tuple val(meta), path("*bam"), path("*bai"), emit: mkdup_bam
+    path("${meta.patient}_${meta.sample}_${meta.status}_mkdp.bam"), path("${meta.patient}_${meta.sample}_${meta.status}_mkdp.bai")
     val(meta), emit: cleanup_trigger
 
     script:
